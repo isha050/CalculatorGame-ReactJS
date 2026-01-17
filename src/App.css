@@ -1,0 +1,273 @@
+.App {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1a1a2e;
+  padding: 20px;
+}
+
+.calculator {
+  background-color: #16213e;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 350px;
+}
+
+.display {
+  background-color: #0f3460;
+  color: #fff;
+  font-size: 48px;
+  text-align: right;
+  padding: 30px 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  background-color: #533483;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  padding: 25px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.btn:hover {
+  background-color: #6b4296;
+  transform: scale(1.05);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-secondary {
+  background-color: #e94560;
+}
+
+.btn-secondary:hover {
+  background-color: #ff5370;
+}
+
+.btn-operator {
+  background-color: #f4a261;
+}
+
+.btn-operator:hover {
+  background-color: #ffb574;
+}
+
+.btn-equals {
+  background-color: #2a9d8f;
+}
+
+.btn-equals:hover {
+  background-color: #3dbaa6;
+}
+
+.btn-zero {
+  grid-column: span 2;
+}
+
+.game-button {
+  width: 100%;
+  background-color: #e76f51;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  padding: 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: all 0.2s;
+  font-weight: 600;
+}
+
+.game-button:hover {
+  background-color: #f77f61;
+  transform: scale(1.02);
+}
+
+.game-button:active {
+  transform: scale(0.98);
+}
+
+.memory-game {
+  background-color: #16213e;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 500px;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.game-header h1 {
+  color: #fff;
+  font-size: 36px;
+  margin: 0 0 15px 0;
+}
+
+.moves-counter {
+  color: #f4a261;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.card {
+  aspect-ratio: 1;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  font-size: 48px;
+}
+
+.card-front {
+  background-color: #533483;
+  color: #fff;
+  font-weight: 700;
+}
+
+.card-back {
+  background-color: #2a9d8f;
+  transform: rotateY(180deg);
+}
+
+.card:not(.flipped):hover .card-front {
+  background-color: #6b4296;
+}
+
+.win-message {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.win-content {
+  background-color: #16213e;
+  padding: 50px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.win-content h2 {
+  color: #fff;
+  font-size: 42px;
+  margin: 0 0 15px 0;
+}
+
+.win-content p {
+  color: #f4a261;
+  font-size: 24px;
+  margin: 0 0 30px 0;
+}
+
+.play-again-btn {
+  background-color: #2a9d8f;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  padding: 15px 40px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.play-again-btn:hover {
+  background-color: #3dbaa6;
+  transform: scale(1.05);
+}
+
+.play-again-btn:active {
+  transform: scale(0.95);
+}
+
+.game-actions {
+  display: flex;
+  gap: 15px;
+}
+
+.back-button,
+.reset-button {
+  flex: 1;
+  background-color: #e94560;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  padding: 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.back-button:hover,
+.reset-button:hover {
+  background-color: #ff5370;
+  transform: scale(1.02);
+}
+
+.back-button:active,
+.reset-button:active {
+  transform: scale(0.98);
+}
